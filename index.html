@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tracking Paket</title>
+
+  <style>
+    :root {
+      --pale: #EBEBDF; /* Pale Gray */
+      --blue: #191265; /* Rich Blue */
+      --ink: #0f0f17;
+      --muted: rgba(25, 18, 101, 0.75);
+      --line: rgba(25, 18, 101, 0.18);
+      --radius: 18px;
+      --shadow: 0 14px 40px rgba(15, 15, 23, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      background: linear-gradient(90deg, var(--pale) 0 58%, var(--blue) 58% 100%);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      color: var(--ink);
+    }
+
+    .wrap {
+      width: min(1050px, 100%);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 920px) {
+      body { background: var(--pale); }
+      .wrap { grid-template-columns: 1fr; }
+      .right { border-radius: var(--radius); }
+    }
+
+    /* Left panel */
+    .panel {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(25, 18, 101, 0.10);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .head {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid rgba(25, 18, 101, 0.10);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--blue);
+      position: relative;
+      overflow: hidden;
+      flex: 0 0 auto;
+    }
+
+    .mark::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: radial-gradient(circle at 30% 30%, rgba(235, 235, 223, 0.85), transparent 55%);
+      transform: rotate(15deg);
+    }
+
+    .title {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0.2px;
+      color: var(--blue);
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .chip {
+      font-size: 12px;
+      color: var(--blue);
+      background: rgba(25, 18, 101, 0.07);
+      border: 1px solid rgba(25, 18, 101, 0.14);
+      padding: 8px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    .content { padding: 18px; }
+
+    .form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    input {
+      flex: 1 1 260px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(25, 18, 101, 0.18);
+      background: rgba(255, 255, 255, 0.85);
+      outline: none;
+      color: var(--ink);
+    }
+
+    input:focus {
+      border-color: rgba(25, 18, 101, 0.45);
+      box-shadow: 0 0 0 5px rgba(25, 18, 101, 0.10);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--blue);
+      color: var(--pale);
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      box-shadow: 0 12px 26px rgba(25, 18, 101, 0.22);
+    }
+
+    button:active { transform: translateY(1px); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 540px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .kv {
+      background: rgba(255, 255, 255, 0.80);
+      border: 1px solid rgba(25, 18, 101, 0.10);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .k {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .v {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blue);
+      word-break: break-word;
+    }
+
+    .status {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      border-radius: 16px;
+      padding: 12px;
+      background: rgba(25, 18, 101, 0.06);
+      border: 1px solid rgba(25, 18, 101, 0.14);
+    }
+
+    .badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--blue);
+      color: var(--pale);
+      font-weight: 800;
+      line-height: 1;
+      flex: 0 0 auto;
+    }
+
+    .status .main {
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .status .meta {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .timeline { margin-top: 12px; }
+
+    .step {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 12px;
+      padding: 10px 0;
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 28px;
+      width: 2px;
+      height: calc(100% - 28px);
+      background: var(--line);
+    }
+
+    .dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 7px;
+      border: 1px solid rgba(25, 18, 101, 0.25);
+      background: rgba(25, 18, 101, 0.06);
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+
+    .dot span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(25, 18, 101, 0.35);
+    }
+
+    .dot.done {
+      background: rgba(25, 18, 101, 0.12);
+      border-color: rgba(25, 18, 101, 0.35);
+    }
+
+    .dot.done span { background: var(--blue); }
+
+    .dot.active {
+      background: rgba(25, 18, 101, 0.18);
+      border-color: rgba(25, 18, 101, 0.55);
+      box-shadow: 0 0 0 6px rgba(25, 18, 101, 0.10);
+    }
+
+    .dot.active span { background: var(--pale); }
+
+    .step h3 {
+      margin: 0;
+      font-size: 14px;
+      color: var(--blue);
+      letter-spacing: 0.2px;
+    }
+
+    .step .meta {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hint {
+      border-radius: 16px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.70);
+      border: 1px dashed rgba(25, 18, 101, 0.22);
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 13px;
+    }
+
+    .hide { display: none !important; }
+
+    /* Inline code: aman di panel kiri & kanan */
+    code {
+      padding: 2px 6px;
+      border-radius: 8px;
+      background: rgba(25, 18, 101, 0.10);
+      border: 1px solid rgba(25, 18, 101, 0.12);
+    }
+
+    /* Right panel */
+    .right {
+      border-radius: var(--radius);
+      background: rgba(25, 18, 101, 0.98);
+      color: var(--pale);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid rgba(235, 235, 223, 0.10);
+    }
+
+    .right .head {
+      border-bottom: 1px solid rgba(235, 235, 223, 0.14);
+    }
+
+    .right .title { color: var(--pale); }
+    .right .subtitle { color: rgba(235, 235, 223, 0.75); }
+
+    .right .chip {
+      color: var(--pale);
+      background: rgba(235, 235, 223, 0.10);
+      border-color: rgba(235, 235, 223, 0.18);
+    }
+
+    .right .content { padding: 16px 18px 18px; }
+
+    .right .box {
+      border-radius: 16px;
+      padding: 12px;
+      background: rgba(235, 235, 223, 0.08);
+      border: 1px solid rgba(235, 235, 223, 0.14);
+      color: rgba(235, 235, 223, 0.90);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .right ul { margin: 10px 0 0 18px; color: rgba(235, 235, 223, 0.85); }
+
+    .small {
+      margin-top: 12px;
+      font-size: 12px;
+      color: rgba(235, 235, 223, 0.75);
+    }
+
+    /* Supaya code juga jelas di panel kanan */
+    .right code {
+      background: rgba(235, 235, 223, 0.12);
+      border-color: rgba(235, 235, 223, 0.18);
+      color: var(--pale);
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <!-- Kiri -->
+    <section class="panel">
+      <div class="head">
+        <div class="brand">
+          <div class="mark" aria-hidden="true"></div>
+          <div>
+            <h1 class="title">Sistem Informasi Tracking Paket</h1>
+            <p class="subtitle">Masukkan nomor resi untuk menampilkan status dan riwayat pengiriman.</p>
+          </div>
+        </div>
+        <div class="chip" id="now">—</div>
+      </div>
+
+      <div class="content">
+        <div class="form">
+          <input id="resi" placeholder="Contoh: RST123456789ID" autocomplete="off" />
+          <button id="track" type="button">Lacak</button>
+        </div>
+
+        <div id="empty" class="hint">
+          Coba resi contoh: <code>RST123456789ID</code> atau <code>MLG000112233</code>.
+        </div>
+
+        <div id="result" class="hide">
+          <div class="grid">
+            <div class="kv">
+              <div class="k">Nomor Resi</div>
+              <div class="v" id="vResi">-</div>
+            </div>
+            <div class="kv">
+              <div class="k">Layanan</div>
+              <div class="v" id="vService">-</div>
+            </div>
+            <div class="kv">
+              <div class="k">Rute</div>
+              <div class="v" id="vRoute">-</div>
+            </div>
+            <div class="kv">
+              <div class="k">Estimasi Tiba</div>
+              <div class="v" id="vETA">-</div>
+            </div>
+          </div>
+
+          <div class="status">
+            <div class="badge" aria-hidden="true">↗</div>
+            <div>
+              <div class="main" id="vCurrent">Status: -</div>
+              <div class="meta" id="vMeta">-</div>
+            </div>
+          </div>
+
+          <div class="timeline" id="timeline"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kanan -->
+    <aside class="right">
+      <div class="head">
+        <div class="brand">
+          <div class="mark" aria-hidden="true" style="background: rgba(235,235,223,0.12)"></div>
+          <div>
+            <h2 class="title" style="margin:0;font-size:16px;">Panel Informasi</h2>
+            <p class="subtitle" style="margin:6px 0 0;">Ringkasan modul pada halaman tracking.</p>
+          </div>
+        </div>
+        <div class="chip">Pale • Blue</div>
+      </div>
+
+      <div class="content">
+        <div class="box">
+          Komponen tampilan:
+          <ul>
+            <li>Input resi + tombol lacak</li>
+            <li>Info pengiriman (layanan, rute, ETA)</li>
+            <li>Status terkini</li>
+            <li>Timeline riwayat</li>
+          </ul>
+          <div class="small">Untuk versi real, ganti data dummy menjadi fetch API/Database.</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // Header: tanggal/waktu lokal
+    document.getElementById("now").textContent =
+      new Date().toLocaleString("id-ID", {
+        weekday: "short",
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+    // Data dummy (anggap dari DB/API)
+    const DB = {
+      RST123456789ID: {
+        resi: "RST123456789ID",
+        service: "REG (Regular)",
+        route: "Banjarbaru → Banjarmasin",
+        eta: "12–13 Des 2025",
+        events: [
+          { t: "Paket diterima kurir",       p: "Drop Point Banjarbaru", w: "12 Des 2025 • 08:10", s: "done"   },
+          { t: "Paket diproses di gudang",  p: "Hub Banjarbaru",       w: "12 Des 2025 • 09:05", s: "done"   },
+          { t: "Dalam perjalanan ke kota tujuan", p: "Linehaul",        w: "12 Des 2025 • 09:40", s: "active" },
+          { t: "Paket tiba di kota tujuan", p: "Hub Banjarmasin",      w: "—",                   s: "todo"   },
+          { t: "Sedang diantar kurir",      p: "Kurir Last Mile",      w: "—",                   s: "todo"   },
+          { t: "Paket terkirim",            p: "Alamat penerima",       w: "—",                   s: "todo"   }
+        ]
+      },
+
+      MLG000112233: {
+        resi: "MLG000112233",
+        service: "YES (Yakin Esok Sampai)",
+        route: "Makassar → Gowa",
+        eta: "12 Des 2025",
+        events: [
+          { t: "Paket diterima kurir",       p: "Drop Point Makassar", w: "12 Des 2025 • 07:20", s: "done"   },
+          { t: "Paket diproses di gudang",  p: "Hub Makassar",        w: "12 Des 2025 • 07:55", s: "done"   },
+          { t: "Paket tiba di kota tujuan", p: "Hub Gowa",            w: "12 Des 2025 • 09:00", s: "done"   },
+          { t: "Sedang diantar kurir",      p: "Kurir Last Mile",     w: "12 Des 2025 • 09:35", s: "active" },
+          { t: "Paket terkirim",            p: "Alamat penerima",      w: "—",                  s: "todo"   }
+        ]
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function renderTimeline(events) {
+      const wrap = $("timeline");
+      wrap.innerHTML = "";
+
+      events.forEach((e) => {
+        const row = document.createElement("div");
+        row.className = "step";
+
+        const dot = document.createElement("div");
+        dot.className = "dot " + (e.s === "done" ? "done" : e.s === "active" ? "active" : "");
+        dot.innerHTML = "<span></span>";
+
+        const body = document.createElement("div");
+        body.innerHTML = `
+          <h3>${e.t}</h3>
+          <div class="meta">
+            <span>📍 ${e.p}</span>
+            <span>🕒 ${e.w}</span>
+          </div>
+        `;
+
+        row.appendChild(dot);
+        row.appendChild(body);
+        wrap.appendChild(row);
+      });
+    }
+
+    function getCurrent(events) {
+      return events.find((x) => x.s === "active") || events[events.length - 1];
+    }
+
+    function show(data) {
+      $("empty").classList.add("hide");
+      $("result").classList.remove("hide");
+
+      $("vResi").textContent = data.resi;
+      $("vService").textContent = data.service;
+      $("vRoute").textContent = data.route;
+      $("vETA").textContent = data.eta;
+
+      const cur = getCurrent(data.events);
+      $("vCurrent").textContent = "Status: " + cur.t;
+      $("vMeta").textContent = `${cur.p} • ${cur.w}`;
+
+      renderTimeline(data.events);
+    }
+
+    function notFound(resi) {
+      $("result").classList.add("hide");
+      $("empty").classList.remove("hide");
+      $("empty").innerHTML = `
+        Resi <code>${resi || "-"}</code> tidak ditemukan.
+        <br/>Coba: <code>RST123456789ID</code> atau <code>MLG000112233</code>.
+      `;
+    }
+
+    function track() {
+      const val = $("resi").value.trim().toUpperCase();
+      if (!val) return notFound("(kosong)");
+
+      const data = DB[val];
+      if (!data) return notFound(val);
+
+      show(data);
+    }
+
+    $("track").addEventListener("click", track);
+    $("resi").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") track();
+    });
+  </script>
+</body>
+</html>
